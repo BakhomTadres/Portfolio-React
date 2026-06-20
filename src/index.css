@@ -1,0 +1,123 @@
+@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+/* Enable class-based dark mode (toggled on <html>) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------
+   Design tokens
+   A "code editor" palette: the page borrows its color logic
+   from syntax highlighting. Keyword / function / string /
+   number accents are used semantically across the UI instead
+   of one single brand color.
+--------------------------------------------------------- */
+:root {
+  --color-bg: #f6f8fa;
+  --color-surface: #ffffff;
+  --color-surface-2: #eef1f5;
+  --color-text: #1f2328;
+  --color-text-muted: #57606a;
+  --color-border: #d7dce2;
+
+  --color-keyword: #8250df; /* purple   – nav, eyebrows   */
+  --color-function: #0969da; /* blue     – links, CTAs     */
+  --color-string: #1a7f37; /* green    – success / tags  */
+  --color-number: #bc4c00; /* orange   – highlights      */
+}
+
+.dark {
+  --color-bg: #010e1d;
+  --color-surface: #06152b;
+  --color-surface-2: #0f2942;
+  --color-text: #d6deeb;
+  --color-text-muted: #8b9cb6;
+  --color-border: #0e3758;
+
+  --color-keyword: #c792ea;
+  --color-function: #1cb0ff;
+  --color-string: #addb67;
+  --color-number: #f78c6c;
+}
+
+@theme inline {
+  --font-display: "Space Grotesk", "Inter", sans-serif;
+  --font-body: "Poppins";
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-bg: var(--color-bg);
+  --color-surface: var(--color-surface);
+  --color-surface-2: var(--color-surface-2);
+  --color-text: var(--color-text);
+  --color-text-muted: var(--color-text-muted);
+  --color-border: var(--color-border);
+  --color-keyword: var(--color-keyword);
+  --color-function: var(--color-function);
+  --color-string: var(--color-string);
+  --color-number: var(--color-number);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease;
+}
+
+/* Blinking terminal cursor used in the hero */
+.cursor-blink::after {
+  content: "";
+  display: inline-block;
+  width: 0.5em;
+  height: 1em;
+  margin-left: 2px;
+  background-color: var(--color-function);
+  vertical-align: text-bottom;
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Scroll-reveal: elements start hidden, hook adds .is-visible */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .cursor-blink::after {
+    animation: none;
+  }
+}
+
+/* Thin scrollbar to match the "editor" feel */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 999px;
+}
